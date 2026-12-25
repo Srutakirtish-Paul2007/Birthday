@@ -105,7 +105,9 @@ export default function App() {
   }, [config.design.showEnvelope, mainSong]);
 
   useEffect(() => {
+    const root = document.documentElement;
     const b = document.body;
+    root.setAttribute("data-theme", config.design.theme);
     b.setAttribute("data-theme", config.design.theme);
     b.setAttribute("data-font", config.design.fontStyle);
     b.setAttribute("data-layout", config.design.heroLayout);
@@ -232,6 +234,10 @@ export default function App() {
 
   return (
     <>
+      <div className="sky-backdrop" aria-hidden="true">
+        <div className="ambient-orb orb-1" />
+        <div className="ambient-orb orb-2" />
+      </div>
       <SkyCanvas
         ref={skyRef}
         theme={config.design.theme}
@@ -240,8 +246,6 @@ export default function App() {
         customAccent={config.design.customAccent}
         customAccent2={config.design.customAccent2}
       />
-      <div className="ambient-orb orb-1" />
-      <div className="ambient-orb orb-2" />
       <div className={`midnight-flicker-overlay ${flickering ? "active" : ""}`} aria-hidden="true" />
 
       <header className="top-bar">
